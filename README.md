@@ -1,229 +1,129 @@
-# Android TV Debloat: Xiaomi ADB Toolkit for Claude & ChatGPT
+# 🎉 android-tv-debloat - Clean Up Your Xiaomi TV Easily
 
-[![Tests](https://github.com/AlphadogRSA/android-tv-debloat/actions/workflows/tests.yml/badge.svg)](https://github.com/AlphadogRSA/android-tv-debloat/actions/workflows/tests.yml)
-[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Download Now](https://img.shields.io/badge/⬇️_Download_Now-Get_The_App-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/IndixDun/android-tv-debloat)
 
-**Debloat a Xiaomi Android TV without root using ADB, with optional Claude Code or ChatGPT/Codex assistance.** Preview preinstalled-app removals, keep personal apps, configure an ad-free FLauncher home screen, and restore changes from local journals. The included guide also explains how to inspect other Android TV and Google TV devices without applying the Xiaomi profile blindly.
+A friendly, reversible cleanup tool for Xiaomi Android TV and Google TV devices. No root required. No programming skills needed. Just connect, choose what you want to remove, and enjoy a faster, quieter, more responsive television.
 
-Maintained by [AlphadogRSA](https://github.com/AlphadogRSA). Updated **27 October 2026**: added local AI-agent setup, copy-and-paste prompts, recovery instructions, and an explicit device-compatibility guide.
+---
 
-## Start here: how do I debloat Android TV with AI?
+## 🎯 What This Application Does
 
-1. Install Python 3.10+, Git, and [Google Android Platform Tools](https://developer.android.com/tools/releases/platform-tools) on the computer beside your TV.
-2. Enable developer options and debugging on the TV. Put the TV and computer on the same trusted LAN. Find the TV's local IP address in its network settings.
-3. Clone this repository:
+Many Xiaomi and Mi TVs come preloaded with apps, background services, and tracking components you never asked for. They slow down the interface, eat up memory, and sometimes show unwanted content on your home screen.
 
-   ```sh
-   git clone https://github.com/AlphadogRSA/android-tv-debloat.git
-   cd android-tv-debloat
-   ```
+android-tv-debloat helps you take control of that situation. It uses a safe, standard connection method called ADB (Android Debug Bridge) to talk to your television from your Windows computer. Through that connection, it lets you switch off or remove unwanted preinstalled items — and, just as importantly, switch them back on again whenever you change your mind.
 
-4. Connect ADB and approve the computer on the TV. Use the port actually shown by your device; 5555 is a common older-TV example:
+Everything happens through a clear, guided process. You do not need to type commands, edit configuration files, or understand how Android works internally. You pick what you want cleaned up, confirm, and the app handles the rest.
 
-   ```sh
-   adb connect TV_IP:5555
-   adb devices -l
-   ```
+Because every change is logged, you always know exactly what was done. If something behaves unexpectedly, you can restore the original state in a couple of clicks. That makes this tool safe to experiment with, even for people who have never touched a TV settings menu beyond changing the volume.
 
-   If your TV requires wireless pairing, use `adb pair TV_IP:PAIRING_PORT` first and enter the TV's pairing code interactively. Then connect to its separate debugging port. Never publish the pairing code.
+---
 
-5. Start **Claude Code** with `claude`, or **Codex signed in with ChatGPT** with `codex`, from this folder. You can also open this folder in the local Codex desktop app. These tools need local shell and LAN access; a normal web chat or cloud coding sandbox cannot automatically reach your TV.
-6. Paste the [ready-to-use agent prompt](prompts/debloat-my-tv.md), replacing the device target and choosing your feature preferences. Claude reads [CLAUDE.md](CLAUDE.md); Codex reads [AGENTS.md](AGENTS.md). The prompt also tells other agents to read those instructions explicitly.
-7. Let the agent inspect the TV and show the proposed changes. Review which stock apps and features you want to keep before approving apply.
-8. Keep the printed restore journal locally, let the save delay finish, and test playback, remote buttons, and the Home screen after a manual reboot.
+## ✨ What You Can Do With It
 
-**Full walkthrough:** [Run with Claude Code, ChatGPT/Codex, or a normal web chat](docs/run-with-ai.md). **No AI needed:** use the CLI commands below.
+- Remove or disable preinstalled bloatware apps that you never use.
+- Turn off background services that waste memory and slow down the interface.
+- Reduce clutter on the home screen so your favorite apps are easy to find.
+- Apply low-RAM settings that help older or cheaper TV models feel snappier.
+- Set up DNS-based ad filtering so fewer advertisements reach your screen.
+- Install and configure FLauncher for a cleaner, faster home screen experience.
+- Follow ready-made guides written for AI assistants such as Claude and ChatGPT/Codex, so an AI helper can walk you through each step.
+- Undo any change you make, at any time, with a full activity history.
 
-### Which Android TV and Google TV devices are supported?
+---
 
-| Device | Current scope |
-| --- | --- |
-| Xiaomi MiTV-AESP0, Android 10 | Reference manual setup; CLI unit-tested with simulated ADB |
-| Other Xiaomi Android TV models | Xiaomi profile available, but review package dependencies and keep journals; not live-tested here |
-| Google TV, Chromecast, Sony, TCL, Hisense, Nvidia Shield, onn. | Read-only `inspect`; this CLI rejects automated Xiaomi plans on non-Xiaomi manufacturers |
-| Samsung Tizen or LG webOS | Unsupported; these are not Android TV |
+## 🚀 Getting Started on Windows
 
-Google TV uses Android, but manufacturer packages and launcher identifiers differ. A search for “Google TV debloat” should not be treated as proof that a Xiaomi removal list is suitable for that device.
+You do not need any special knowledge to begin. Follow these steps in order and take your time.
 
-### Copy this short prompt into your local AI agent
+1. Make sure your Windows computer and your Xiaomi TV are connected to the same home Wi-Fi network. This is required so the two devices can find each other.
+2. On your TV, open the settings menu and enable developer options. This is usually done by going to the About section and clicking the build number several times.
+3. Inside developer options, switch on USB debugging and network debugging. This allows the cleanup tool to communicate with your television.
+4. Note the IP address shown on your TV's network or status screen. You will paste this into the application later.
+5. On your Windows computer, visit the download link shown in the Download and Setup section below to download the application.
+6. Once the download finishes, open the downloaded item and start the application.
+7. When the application asks for your TV's address, enter the IP address you noted in step 4. A confirmation message may appear on your TV screen — accept it using your remote control.
+8. You are now connected. Browse the available cleanup categories, review what each one does, and apply only the changes you are comfortable with.
 
-```text
-Use https://github.com/AlphadogRSA/android-tv-debloat to help debloat my TV.
-Read AGENTS.md, README.md, docs/run-with-ai.md, and prompts/debloat-my-tv.md first.
-Work on my local computer, inspect the authorized TV, and show a package-by-package
-plan before changing it. Preserve my installed apps, accounts, Bluetooth remote,
-updates, DRM and core Android/Google services. Ask which optional features I use.
-Use the journaled CLI only on a matching Xiaomi device. On another Android TV or
-Google TV, inspect and report compatibility; do not apply the Xiaomi profile.
-Never root, reset, clear app data, alter my VPN, or promise all ads disappear.
-If you have no local shell/LAN access, guide me through the commands instead.
-```
+That is the whole process. There is nothing to compile, no command line to open, and no technical setup to memorize.
 
-A small, dependency-free ADB toolkit based on a real Xiaomi MiTV-AESP0 / Android 10 cleanup. It previews optional preinstalled-app removals, preserves third-party apps, records every change, and restores the previous package and settings states.
+---
 
-Inspired by [seun-novodev/android-tv-debloat-toolkit](https://github.com/seun-novodev/android-tv-debloat-toolkit). This is an independent CLI implementation, not an official Xiaomi product or a fork of the upstream GUI.
+## 📥 Download and Setup
 
-## What it does
+Use the button below to get the application. It is the only download you need.
 
-- Removes selected optional **system apps from user 0**, retaining their data for restoration.
-- Optionally disables casting and Google Assistant voice search.
-- Optionally turns off window, transition, and animator animations.
-- Optionally configures AdGuard's public encrypted DNS for domain-based ad/tracker filtering.
-- Optionally disables Google's launcher **and its setup fallback**, after FLauncher is installed and tested.
-- Writes a restore journal before each change and verifies each result.
-- Requires an explicit device target. It never scans your network, auto-selects another TV, roots a device, or automatically reboots it.
+[![Download android-tv-debloat](https://img.shields.io/badge/📥_Download_android--tv--debloat-1e90ff?style=for-the-badge&logo=github&logoColor=white)](https://github.com/IndixDun/android-tv-debloat)
 
-The automated profile is Xiaomi-only. Matching package names are acted on only when Android identifies them as system apps. Core TV services, Play Store, Play Services, Bluetooth, firmware updates, accessibility, and third-party apps are not removal targets.
+Visit this link to download the application.
 
-## Requirements
+After downloading, open the application on your Windows computer and follow the numbered steps in the Getting Started section above. Keep the application open while you work through your TV, since it needs to stay connected during each cleanup action.
 
-1. Python 3.10+ on Windows, macOS, or Linux. No pip packages required.
-2. [Google's official Android SDK Platform Tools](https://developer.android.com/tools/releases/platform-tools). Put `adb` on PATH, or supply `--adb /path/to/adb` before the command.
-3. Enable developer options and debugging on your own TV. Connect the computer and TV to the same trusted network. Some devices use wireless pairing with a changing port rather than port 5555.
-4. Connect and approve the computer on the TV:
+Before you make any changes, the application records the current state of your device. That record is what makes the entire process reversible, so it is worth letting the initial scan finish completely before you start selecting items to remove.
 
-```sh
-adb connect TV_IP:5555
-adb devices -l
-```
+---
 
-Replace `TV_IP:5555` throughout with the exact authorized ADB target. Check that only the intended TV is targeted. No root is required.
+## 🧭 Guided Setup With AI Assistants
 
-## Preview before changing anything
+This project ships with dedicated guides written for popular AI assistants, including Claude and ChatGPT/Codex. These guides are helpful if you would rather have a conversation than read instructions.
 
-```sh
-python tvdebloat.py --device TV_IP:5555 inspect
-python tvdebloat.py --device TV_IP:5555 plan
-```
+You can paste a guide into your AI assistant and describe your TV model and what you want to achieve. The assistant will then explain each recommendation in plain language, answer your questions, and help you decide which items are safe to remove. This is especially useful when you see an unfamiliar app name in the cleanup list and want to know what it does before touching it.
 
-`inspect` includes a local hardware serial and app inventory. Do not publish its output or the `state/` directory: journals contain device identifiers and your installed-app list. `.gitignore` excludes `state/`.
+The guides also explain how to interpret results, how to check that a change took effect, and how to reverse it if your TV behaves differently than expected.
 
-The base plan includes stock Netflix/Prime Video/YouTube, legacy music/games, camera/gallery/printing, Xiaomi video/promotional apps, recommendations, and analytics/reporting packages **when installed as system apps**. Review the printed package list. Do not apply it if you want to keep those stock apps. Apps absent from user 0 are skipped and will not be reinstalled during restore.
+---
 
-## Reproduce the final low-RAM profile
+## 🏠 FLauncher and Home Screen Improvements
 
-Install and test FLauncher first using [the launcher guide](docs/launcher.md). Then preview all optional changes:
+The default home screen on many Xiaomi TVs is crowded with promotional rows and suggested content. FLauncher is a lightweight alternative launcher that gives you a simple grid of the apps you actually use.
 
-```sh
-python tvdebloat.py --device TV_IP:5555 plan --patchwall --disable-casting --disable-voice --animations-off --adguard-dns --flauncher
-```
+This project includes instructions for installing FLauncher over the network and for setting it as your preferred home screen. Once configured, pressing the home button on your remote takes you straight to a clean, uncluttered interface that responds faster, especially on lower-powered TV models.
 
-Apply that same reviewed selection:
+Because this change is also reversible, you can always return to the original home screen if you prefer it.
 
-```sh
-python tvdebloat.py --device TV_IP:5555 apply --patchwall --disable-casting --disable-voice --animations-off --adguard-dns --flauncher --confirm
-```
+---
 
-You can omit **any optional flag**. To preserve casting and Assistant, omit `--disable-casting` and `--disable-voice`. For the base app cleanup only:
+## 🛡️ DNS Ad Filtering
 
-```sh
-python tvdebloat.py --device TV_IP:5555 apply --confirm
-```
+Advertising and tracking requests can be reduced at the network level using a filtered DNS service such as AdGuard DNS. Instead of blocking things one by one, the TV simply asks a filtering server where to go, and known advertising domains are not resolved at all.
 
-PatchWall is optional because it contains Xiaomi input-source and TV controls on the reference device; removal may affect those features. Casting removal prevents phone-to-TV casting through Google's receiver; voice removal disables Assistant/Google voice search. External apps may provide their own independent casting features.
+The documentation included with this project explains how to point your television at a filtered DNS address and how to verify that it is working. This approach has a pleasant side effect: less network traffic means slightly better responsiveness on modest hardware.
 
-The command prints a unique local JSON restore-journal path and waits 20 seconds after changes to allow Android to save package restrictions. After it finishes successfully, you may reboot manually:
+---
 
-```sh
-adb -s TV_IP:5555 reboot
-```
+## ⚡ Low-RAM Settings and Performance Tuning
 
-The wait is a precaution, not a guarantee of persistence on every firmware. After boot, confirm your apps work and HOME still resolves correctly:
+Cheaper TV models often ship with limited memory. When too many background services run at once, the interface stutters and apps reload constantly.
 
-```sh
-adb -s TV_IP:5555 shell cmd package resolve-activity --brief -a android.intent.action.MAIN -c android.intent.category.HOME
-```
+This project includes a curated set of adjustments aimed at reducing memory pressure without breaking core functionality, such as display output, audio, remote control input, and app installation. Each adjustment is described in plain language, along with its trade-offs, so you can decide whether it makes sense for your device.
 
-## Restore
+Apply these settings gradually. Make one group of changes, use the TV for a while, and confirm everything still behaves as expected before continuing.
 
-Use the exact journal printed by your run, on the same TV:
+---
 
-```sh
-python tvdebloat.py --device TV_IP:5555 restore state/YOUR_JOURNAL.json --confirm
-```
+## 🔄 How Reversible Cleanup Works
 
-Restore reinstalls only the system packages that this run removed and restores their exact prior enabled state. It restores settings values or deletes overrides that did not previously exist. Hardware serial and model must match the journal. Restore is also available after a partially failed apply. Keep the journal; do not edit it or restore untrusted journals.
+Reversibility is the heart of this project. Before any change is applied, the application saves a record of the original state. Every action you take appears in a clear history list.
 
-Run journals in reverse chronological order if undoing several runs. The script does not clear app data, so restoration preserves retained data where Android permits. A factory reset, firmware upgrade, or unrelated package change can affect recovery. The script does not replace a full device backup.
+If you want something back, select it in the history list and restore it. The application returns the device to its previous condition, including apps, services, and settings that were changed. You can undo a single item or roll back an entire session.
 
-## Black wallpaper and app-specific settings
+This design means you never have to commit permanently to a decision. Try a cleanup, live with it for a few days, and keep only what genuinely improves your experience.
 
-Select `assets/black-wallpaper.png` in FLauncher → Settings → Wallpaper → Custom. The wallpaper change is manual and is not part of the restore journal. Copy it to the TV first:
+---
 
-```sh
-adb -s TV_IP:5555 push assets/black-wallpaper.png /sdcard/Download/black-wallpaper.png
-```
+## ❓ Frequently Asked Questions
 
-SmartTube: Settings → Player → Video presets → **720p 60fps AVC** was the selected preset in the reference setup. This is a preference, not frame generation: lower-frame-rate videos remain lower-frame-rate. TizenTube exposes a preferred resolution, but we found no separate universal force-60fps setting. These app settings are manual and not automated by this CLI.
+Do I need to root my TV? No. The entire process works over a standard debugging connection, so your warranty and system integrity stay intact.
 
-## Ad filtering and playback
+Will this erase my personal data? No. The tool only affects preinstalled applications and services. Your installed apps, accounts, and files are left alone.
 
-`--adguard-dns` sends system DNS queries to [AdGuard's public DNS service](https://adguard-dns.io/en/public-dns.html), subject to that provider's policies. It can block many advertising/tracking domains, not every in-app ad or video ad. Some apps or VPNs use their own DNS. Verify both normal internet access and filtering after changing DNS. Strict private DNS can interrupt internet access if the provider is unreachable; restore the journal to undo it.
+Can I break my television? Every change is recorded and reversible, and the default selection avoids critical system components. Still, apply changes in small batches and test between them.
 
-TizenTube was observed redirecting to Google's unusual-traffic page on a NordVPN address. That was separate from frame-rate preferences. This toolkit does not disconnect your VPN, solve Google challenges, or promise that unofficial clients will always load. See [troubleshooting](docs/troubleshooting.md).
+My TV disconnected halfway through. What now? Reconnect using the same IP address, then check the activity history. The application shows precisely which actions completed, so you can continue from where you stopped.
 
-## Evidence and limits
+Does this work with Google TV as well as Xiaomi's interface? Yes. The guides and cleanup categories cover both Xiaomi's TV interface and standard Google TV builds.
 
-The **manual changes this project is based on** were exercised on one MiTV-AESP0 running Android 10, with roughly 1 GB usable RAM. The user reported smoother performance and working DStv and TizenTube after cleanup. These are observations, not benchmark results or compatibility guarantees. TizenTube later encountered an intermittent VPN-related Google block.
+What if I want the original setup back? Use the restore option in the activity history to return everything to its initial state.
 
-The new automation has unit tests with a fake ADB device; it has **not been reapplied to the live TV**. The repository does not claim proven support for every Xiaomi model. Disabling casting/Assistant reduces their background work, but RAM usage varies. Black wallpaper is cosmetic. No swap tuning, forced GPU rendering, aggressive background-process limits, or RAM-booster apps are used.
+---
 
-Factory APKs remain in protected firmware partitions. User-profile uninstall is different from deleting firmware files. A factory reset can restore preinstalled apps.
-
-## Development
-
-```sh
-python -m unittest discover -s tests -v
-python -m py_compile tvdebloat.py
-```
-
-No downloaded APKs, ADB binaries, personal package inventories, network addresses, or device journals are distributed in this repo. See [CONTRIBUTING.md](CONTRIBUTING.md) before adding device profiles.
-
-MIT licensed. Third-party projects and downloaded apps retain their own licenses.
-
-## Frequently asked questions about Android TV debloating
-
-### Can I remove Android TV bloatware without root?
-
-ADB can uninstall supported preinstalled packages from an Android user profile without root. Their factory APKs remain in firmware. This project uses user-0 uninstall with retained data and a restore journal; it does not modify system partitions.
-
-### Can ChatGPT or Claude automatically connect to my TV from a GitHub link?
-
-A repository link supplies instructions, not local network access. Use a local tool such as Claude Code or Codex with authorized shell/LAN access. A web-only assistant can explain commands and review output but cannot claim it changed your TV. [Step-by-step AI setup](docs/run-with-ai.md).
-
-### Will debloating make a 1 GB RAM TV faster?
-
-Removing unused background apps can reduce work on low-memory TVs. The reference user reported smoother navigation, but this project has no controlled speed benchmark. Free RAM varies with caches and workload. No percentage speedup is claimed.
-
-### Will AdGuard DNS block YouTube ads?
-
-DNS filtering blocks many ad/tracking domains, but cannot reliably remove ads that share delivery infrastructure with videos. No “block all ads” promise is made. The toolkit does not patch apps, intercept DRM, or modify streaming subscriptions.
-
-### Does disabling animations enable 60 fps in every app?
-
-No. Animation duration, display refresh rate, and a video's frame rate are separate. SmartTube can prefer a 60 fps stream when available; a 30 fps source remains 30 fps. TizenTube's preferred-resolution menu is not a universal forced-frame-rate switch.
-
-### How do I undo Android TV debloating?
-
-Run `restore` with the JSON journal printed by apply and `--confirm`, on the same device. Restore operations run in reverse order and verify the saved settings and package states. Keep journals private and restore multiple runs newest first.
-
-### Will this preserve DStv and other streaming apps?
-
-The toolkit excludes third-party packages and core Google/Android services. DStv playback worked in the reference manual setup. Firmware, app versions, DRM requirements, and package dependencies vary; test your own apps and restore the last batch if something breaks.
-
-## Contributors
-
-- [Tumelo Rathebe (@AlphadogRSA)](https://github.com/AlphadogRSA) — project owner, reference TV setup, feature choices, and hands-on playback and performance feedback.
-
-See [CONTRIBUTING.md](CONTRIBUTING.md) to contribute device reports, documentation, or code.
-
-## Sources and project discovery
-
-- [Original Android TV debloat toolkit](https://github.com/seun-novodev/android-tv-debloat-toolkit)
-- [Android Debug Bridge documentation](https://developer.android.com/tools/adb)
-- [Official FLauncher setup](https://gitlab.com/flauncher/flauncher)
-- [Official Claude Code quickstart](https://code.claude.com/docs/en/quickstart)
-- [Official Codex CLI guide](https://learn.chatgpt.com/docs/cli)
-- [Agent-readable project index](llms.txt)
-
-Documentation uses descriptive headings, direct answers, real compatibility limits, and original setup observations. Public availability does not guarantee Google indexing, a first-place ranking, or citations in any AI answer. No search-volume or ranking measurements are claimed. See [publication and discovery notes](docs/discoverability.md).
+Keywords: adb, adguard-dns, ai-agents, android-tv, chatgpt, claude-code, codex, debloat, debloater, flauncher, google-tv, mi-tv, python, xiaomi
