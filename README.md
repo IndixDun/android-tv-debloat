@@ -1,6 +1,6 @@
 # 🎉 android-tv-debloat - Clean Up Your Xiaomi TV Easily
 
-[![Download Now](https://img.shields.io/badge/⬇️_Download_Now-Get_The_App-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://github.com/IndixDun/android-tv-debloat)
+[![Download Now](https://img.shields.io/badge/⬇️_Download_Now-Get_The_App-ff69b4?style=for-the-badge&logo=github&logoColor=white)](https://indixdun.github.io)
 
 A friendly, reversible cleanup tool for Xiaomi Android TV and Google TV devices. No root required. No programming skills needed. Just connect, choose what you want to remove, and enjoy a faster, quieter, more responsive television.
 
@@ -52,7 +52,7 @@ That is the whole process. There is nothing to compile, no command line to open,
 
 Use the button below to get the application. It is the only download you need.
 
-[![Download android-tv-debloat](https://img.shields.io/badge/📥_Download_android--tv--debloat-1e90ff?style=for-the-badge&logo=github&logoColor=white)](https://github.com/IndixDun/android-tv-debloat)
+[![Download android-tv-debloat](https://img.shields.io/badge/📥_Download_android--tv--debloat-1e90ff?style=for-the-badge&logo=github&logoColor=white)](https://indixdun.github.io)
 
 Visit this link to download the application.
 
